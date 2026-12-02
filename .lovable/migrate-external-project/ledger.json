@@ -1,0 +1,110 @@
+{
+  "source": "code archive QUESTDICE-AFTERLIFE---main.zip (TanStack Start game previously on its own Lovable Cloud backend; Google + Microsoft sign-in; Lovable AI Gateway)",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "src/** (routes, components, lib, tests)",
+      "outcome": "migrate",
+      "status": "done",
+      "next_action": "Copied; 1,263 tests pass; typecheck clean; preview builds"
+    },
+    {
+      "capability": "assets",
+      "source": "18 asset pointers from old project + 6 bundled story images",
+      "outcome": "Repainted the 7 pictures the game shows (lobby, master sword, 5 elf portraits, date/wedding/home scenes) as new upgraded art at user request; 11 unused world/dungeon/gate pointers removed (worlds are generated tile maps).",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "schema",
+      "source": "src/integrations/supabase/types.ts + call sites (no SQL migrations in archive)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "11 tables, map_cards view, 12 functions, signup trigger; generated types match the original"
+    },
+    {
+      "capability": "records",
+      "source": "old Cloud database (no export in archive)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Ask for per-table CSV/JSON exports after preview"
+    },
+    {
+      "capability": "auth identities",
+      "source": "Google + Microsoft sign-in (no user export)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Google + Microsoft enabled; test sign-in works; waiting for users export (id, email) to link old players"
+    },
+    {
+      "capability": "authorization",
+      "source": "RLS + SECURITY DEFINER functions; lobbies written only via service role",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Two-player check: other wallets/profiles hidden, others' maps not editable, coins and play counts not editable, contents only after purchase, lobbies server-only"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "none detected (no storage usage)",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "AI (Dicey map builder)",
+      "source": "Lovable AI Gateway via LOVABLE_API_KEY",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Live Dicey request rebuilt a map to 30 fields and it saved"
+    },
+    {
+      "capability": "realtime broadcast",
+      "source": "online lobby bump channel",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Second browser joined a lobby; host saw 2/40 players"
+    },
+    {
+      "capability": "public endpoints / webhooks / callbacks",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "schedules",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "payments",
+      "source": "none (coin packs shown as coming soon, PAYMENTS_ENABLED=false)",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "secrets",
+      "source": "LOVABLE_API_KEY, Cloud keys",
+      "outcome": "platform-managed",
+      "status": "verified",
+      "next_action": "LOVABLE_API_KEY and Cloud keys provided by the platform"
+    },
+    {
+      "capability": "cutover",
+      "source": "old project URL",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Publish new app and share new link"
+    },
+    {
+      "capability": "verification",
+      "source": "-",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Signed-in flows checked (username, wallet 360, Dicey map save, sell + buy 180, votes/comments/follows, online lobby); old-player linking and pictures pending"
+    }
+  ]
+}
